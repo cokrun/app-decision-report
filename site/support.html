@@ -1,0 +1,170 @@
+<!-- site/support.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support &amp; SLA Contact — App Decision Report (MDG Labs)</title>
+  <meta name="description" content="Official customer support channels, diagnostic workflow, and SLA response targets for App Decision Report by MDG Labs." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-cobalt"></div>
+    <div class="ambient-orb orb-rovo"></div>
+    <div class="ambient-orb orb-emerald"></div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">ADR</span>
+        <span>App Decision Report</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="guide.html">User &amp; MCP Guide</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a class="active" href="support.html">Support</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="banner-glass-shell">
+        <span class="lozenge lozenge-purple">MDG Labs Support Desk</span>
+        <h1>Customer Support &amp; SLA Contact</h1>
+        <p class="page-meta">
+          Publisher: MDG Labs &bull; Support Portal: <a href="https://app-decision.cmedia.my.id/support">https://app-decision.cmedia.my.id/support</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="pillars-grid" style="margin-bottom:2rem;">
+        <article class="card">
+          <div><span class="lozenge lozenge-blue">Primary Channel</span></div>
+          <h3>Email Support Desk</h3>
+          <p>
+            Reach MDG Labs engineering support directly for installation assistance, Forge permission questions, or bug reports:
+          </p>
+          <p><a href="mailto:support@cmedia.my.id"><strong>support@cmedia.my.id</strong></a></p>
+          <p style="font-size:0.86rem;">Operating Hours: Monday – Friday, 09:00 – 18:00 UTC+7 (global urgent coverage for P1 outages).</p>
+        </article>
+
+        <article class="card">
+          <div><span class="lozenge lozenge-success">Self-Service Docs</span></div>
+          <h3>Setup &amp; MCP Configuration Guide</h3>
+          <p>
+            Step-by-step walkthroughs for Jira Global/Project installation, Confluence Space setup, Custom Rubrics, and Atlassian MCP IDE connection:
+          </p>
+          <p><a class="btn btn-secondary btn-sm" href="guide.html">Open User &amp; MCP Guide</a></p>
+        </article>
+
+        <article class="card">
+          <div><span class="lozenge lozenge-purple">Security &amp; Privacy</span></div>
+          <h3>Trust &amp; Data Residency</h3>
+          <p>
+            Review our <em>Runs on Atlassian</em> zero-egress architecture, OAuth scope table, and data deletion commitments:
+          </p>
+          <p><a class="btn btn-secondary btn-sm" href="privacy.html">View Privacy Policy</a></p>
+        </article>
+      </div>
+
+      <article class="prose-card">
+        <h2>1. Target Response Time SLAs</h2>
+        <div class="table-wrap" style="margin:1rem 0 1.75rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Severity Level</th>
+                <th>Definition</th>
+                <th>Initial Response Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="lozenge lozenge-danger">P1 — Critical</span></td>
+                <td>App fails to load across an entire production site or reports persistent <code>FAIL_LOUD_API_ERROR</code> on valid inputs.</td>
+                <td><strong>&le; 4 Business Hours</strong></td>
+              </tr>
+              <tr>
+                <td><span class="lozenge lozenge-warning">P2 — High</span></td>
+                <td>Degraded feature behavior in Contradiction Detection, Remediation Action, Rovo Agent, or MCP tools.</td>
+                <td><strong>&le; 1 Business Day</strong></td>
+              </tr>
+              <tr>
+                <td><span class="lozenge lozenge-blue">P3 — Standard</span></td>
+                <td>General usage inquiries, custom governance rubric guidance, or feature enhancement requests.</td>
+                <td><strong>&le; 2 Business Days</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Diagnostic Issue Reporting Checklist</h2>
+        <p>
+          Because App Decision Report enforces a strict <strong>Zero-Egress Privacy Policy</strong>, MDG Labs never receives automatic error logs containing your workspace content. When contacting <a href="mailto:support@cmedia.my.id">support@cmedia.my.id</a>, please include (without sensitive project text):
+        </p>
+        <ol>
+          <li>The Atlassian surface used (<code>Jira Global Page</code>, <code>Jira Project Page</code>, <code>Confluence Space Page</code>, <code>Ask Rovo</code>, or <code>IDE MCP Client</code>).</li>
+          <li>The exact <code>FAIL_LOUD</code> error code and HTTP status displayed in the diagnostic banner (for example, <code>FAIL_LOUD_PERMISSION_DENIED (HTTP 403)</code>).</li>
+          <li>The non-sensitive Audit Verdict ID if generated (for example, <code>ADR-ADP-3833879-...</code>).</li>
+        </ol>
+
+        <h2>3. Frequently Asked Troubleshooting Questions</h2>
+        <h3>Why did I receive <code>HUMAN_APPROVAL_REQUIRED</code> when creating a remediation ticket?</h3>
+        <p>
+          By design, App Decision Report prohibits autonomous background ticket spam. When invoking <code>create-remediation-ticket-action</code> via Rovo or MCP, confirm the ticket summary first so the caller passes <code>humanApproved: true</code>.
+        </p>
+
+        <h3>Why does my IDE MCP client not list the 3 App Decision Report tools?</h3>
+        <p>
+          Verify that a site administrator has enabled Connected App / MCP access in <code>https://admin.atlassian.com</code> under <strong>Apps &rarr; Sites &rarr; Connected apps &rarr; App Decision Report</strong>. See <a href="guide.html#mcp-setup">Section 4 of the User Guide</a> for full schemas.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>App Decision Report — MDG Labs</h4>
+          <p style="font-size:0.9rem;max-width:460px;">
+            AI-Powered App &amp; AI Inspection, Advisory &amp; Governance for Jira and Confluence. Built natively on Atlassian Forge.
+          </p>
+        </div>
+        <div>
+          <h4>Documentation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Architecture Overview</a></li>
+            <li><a href="guide.html">Judge Quickstart &amp; User Guide</a></li>
+            <li><a href="guide.html#mcp-setup">Atlassian MCP &amp; skill.md Setup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust, Legal &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy (Runs on Atlassian)</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="support.html">Customer Support &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MDG Labs (app-decision.cmedia.my.id). All rights reserved.</span>
+        <span>100% Native Atlassian Forge &bull; Zero External Data Egress</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

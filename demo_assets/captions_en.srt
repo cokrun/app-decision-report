@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:06,312
+Every week, software and AI teams make high-stakes release decisions across disconnected tools.
+
+2
+00:00:06,662 --> 00:00:19,334
+Here on our live Jira board for App Decision Pilot, critical issues ADP-1 and ADP-2 remain open — flagging an unresolved production blocker and an active security vulnerability.
+
+3
+00:00:19,684 --> 00:00:28,996
+Yet over in Confluence, the release readiness page optimistically claims the system is production ready, security verified, and clear of blockers.
+
+4
+00:00:29,496 --> 00:00:36,624
+To close this gap without tedious manual questionnaires, we built App Decision Report natively on Atlassian Forge.
+
+5
+00:00:36,974 --> 00:00:47,990
+From the Governance Inspection Context bar, we select our live Jira project ADP, link the App Decision Docs Confluence space, and choose a hundred-percent weighted governance rubric.
+
+6
+00:00:48,340 --> 00:01:03,388
+When we click Run Deterministic Governance Audit, the engine inspects live Jira REST API v3 issues and Confluence v2 storage pages under the user's exact permissions, with zero external data egress and zero paid LLM token cost.
+
+7
+00:01:03,738 --> 00:01:14,466
+Even if partial documentation exists, our Deterministic Overrule Interlock immediately detects the open hard-blockers and locks the overall verdict to BLOCKED BY EVIDENCE.
+
+8
+00:01:14,816 --> 00:01:24,944
+Below the banner, the Evidence Scorecard breaks down every pillar's exact evidence ratio, weighted points, and clickable links to real Jira tickets and Confluence pages.
+
+9
+00:01:25,444 --> 00:01:38,500
+Switching to the Contradictions tab, App Decision Report pinpoints exact conflicts between written Confluence claims and live Jira reality — quoting the Confluence excerpt right next to the contradicting Jira keys.
+
+10
+00:01:38,850 --> 00:01:50,178
+Next, the Multi-Persona Advisory tab synthesizes actionable guidance from three specialized lenses: System Architect, Risk and Safety Officer, and Product Business Advisor.
+
+11
+00:01:50,528 --> 00:02:00,056
+To turn findings into accountable action, the Remediation Loop tab dynamically fetches valid Jira issue types and enforces strict Human-in-the-Loop approval.
+
+12
+00:02:00,406 --> 00:02:12,166
+Remediation tickets are never spammed silently — and once approved, tracked ADR remediation tasks are automatically isolated so they never self-referentially inflate product blocker counts.
+
+13
+00:02:12,666 --> 00:02:28,698
+Governance is never one-size-fits-all. With the Custom Framework Builder, engineering and AI risk leads can define tailored criteria stored in Forge Key-Value Storage, enforcing a strict mathematical invariant that weights total exactly one hundred percent.
+
+14
+00:02:29,048 --> 00:02:37,064
+In the Audit History tab, teams track longitudinal progress by comparing their initial Baseline snapshot against the Current audit score.
+
+15
+00:02:37,414 --> 00:02:43,078
+And directly inside Ask Rovo, reviewers can summon the App Decision Report Advisor agent.
+
+16
+00:02:43,428 --> 00:02:55,500
+Before answering, the Rovo agent invokes our deterministic audit actions, respects the BLOCKED BY EVIDENCE overrule without hallucinating approval, and delivers an evidence-grounded No-go verdict for production.
+
+17
+00:02:57,666 --> 00:03:04,410
+Finally, App Decision Report brings governance directly to developers before a pull request is ever merged.
+
+18
+00:03:04,760 --> 00:03:23,048
+Through Forge's native rovo MCP server module and our open-source skill dot M-D specification, coding agents in VS Code, Cursor, Claude Code, or Antigravity can invoke run decision audit, check claim contradictions, and human-approved remediation tools right from the IDE.
+
+19
+00:03:23,398 --> 00:03:30,550
+Zero synthetic fallbacks. Zero external data leakage. One hundred percent evidence-backed confidence.
+
+20
+00:03:30,900 --> 00:03:35,532
+App Decision Report — build with context, and ship with confidence.

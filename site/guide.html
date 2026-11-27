@@ -1,0 +1,230 @@
+<!-- site/guide.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide, Judge Quickstart &amp; Atlassian MCP Setup — App Decision Report</title>
+  <meta name="description" content="Complete installation, judge evaluation quickstart, rubric configuration, Ask Rovo advisor usage, and Atlassian MCP IDE setup guide for App Decision Report." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-cobalt"></div>
+    <div class="ambient-orb orb-rovo"></div>
+    <div class="ambient-orb orb-emerald"></div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">ADR</span>
+        <span>App Decision Report</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a class="active" href="guide.html">User &amp; MCP Guide</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="banner-glass-shell">
+        <span class="lozenge lozenge-blue">Documentation &amp; Judge Quickstart</span>
+        <h1>User Guide, Rovo Advisor &amp; Atlassian MCP Setup</h1>
+        <p class="page-meta">Version 2.0 &bull; Publisher: MDG Labs (https://app-decision.cmedia.my.id)</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Section 1: Installation & Quickstart -->
+      <article class="prose-card" id="quickstart">
+        <h2>1. Installation &amp; 60-Second Judge Quickstart</h2>
+        <p>
+          <strong>App Decision Report</strong> installs onto any Atlassian Cloud site with Jira and Confluence enabled via a single Forge Installation Link — zero external API keys, zero external servers, and zero paid LLM configuration required.
+        </p>
+
+        <ol>
+          <li>
+            <strong>Install via Forge Installation Link:</strong> Open the official Production Installation Link, choose your target Atlassian Cloud site, and grant the five least-privilege scopes (<code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:space:confluence</code>, <code>read:page:confluence</code>, and <code>storage:app</code>).
+          </li>
+          <li>
+            <strong>Open From Any Native Entry Point:</strong>
+            <ul>
+              <li><strong>Jira Global Navigation:</strong> Click <code>Apps &rarr; App Decision Report</code> in the top Jira bar.</li>
+              <li><strong>Jira Project Sidebar:</strong> Open any Jira Software project and click <code>App Decision Report</code> in the project navigation bar (your active Jira project is automatically selected).</li>
+              <li><strong>Confluence Space Sidebar:</strong> Open any Confluence space and select <code>Apps &rarr; App Decision Report</code> (your active Confluence space is automatically selected).</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Run a Deterministic Audit:</strong> In the <em>1. Governance Inspection Context</em> bar, confirm your <strong>Target Jira Project</strong>, select your <strong>Target Confluence Documentation Space</strong>, choose a <strong>Weighted Governance Rubric</strong>, and click <strong>Run Deterministic Governance Audit</strong>.
+          </li>
+        </ol>
+
+        <div class="callout callout-success">
+          <p>
+            <strong>Zero-Camouflage Guarantee:</strong> App Decision Report never injects dummy data on empty projects. If a criterion lacks verifiable Jira issues and Confluence pages, it explicitly reports <code>INSUFFICIENT_DATA</code>. If an API permission fails, it reports a diagnostic <code>FAIL_LOUD</code> banner.
+          </p>
+        </div>
+      </article>
+
+      <!-- Section 2: Configuring Rubrics -->
+      <article class="prose-card" id="rubrics">
+        <h2>2. Configuring Weighted Governance Rubrics</h2>
+        <p>
+          Every audit computes a transparent weighted score <code>S_total = &Sigma;(w_i &times; E_i)</code> where criterion weights strictly sum to <code>100%</code>:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Software &amp; Release Readiness (Preset — READY &ge; 80%):</strong> Evaluates Defect, Blocker &amp; Ticket Specification Hygiene (<code>30%</code>), Architecture &amp; Technical Verification Evidence (<code>25%</code>), Security &amp; Privacy Posture (<code>25%</code>), and Release Runbook &amp; Rollback Preparedness (<code>20%</code>).
+          </li>
+          <li>
+            <strong>Responsible AI &amp; Risk Governance (Preset — READY &ge; 85%):</strong> Evaluates Data Privacy, PII &amp; Zero-Leakage Controls (<code>30%</code>), Deterministic Guardrails &amp; Human-in-the-Loop Escalation (<code>30%</code>), Safety Red-Teaming &amp; Evaluation Benchmarks (<code>25%</code>), and Incident Rollback &amp; Kill-Switch Readiness (<code>15%</code>).
+          </li>
+          <li>
+            <strong>Product &amp; Business Viability (Preset — READY &ge; 75%):</strong> Evaluates PRD Problem Statement &amp; Acceptance Alignment (<code>30%</code>), Business Case, Pricing &amp; Go-To-Market Readiness (<code>25%</code>), Product Stability &amp; Defect Hygiene (<code>25%</code>), and Customer Support, SLA &amp; Escalation Readiness (<code>20%</code>).
+          </li>
+          <li>
+            <strong>Custom Framework Builder:</strong> Click <code>+ Custom Framework Builder</code> in the dashboard header to define custom criteria, expected Confluence document categories, required keywords, Jira verification/blocker labels, and mandatory gate flags. The builder enforces <code>Total Weight = 100%</code> in real time and persists your rubric in tenant-isolated <code>@forge/kvs</code>.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Section 3: Ask Rovo Advisor -->
+      <article class="prose-card" id="rovo-agent">
+        <h2>3. Using Ask Rovo &rarr; App Decision Report Advisor</h2>
+        <p>
+          Our native Rovo Agent (<code>rovo:agent</code>) provides interactive, multi-persona governance consultations strictly grounded in live deterministic audit actions:
+        </p>
+        <ol>
+          <li>Click <strong>Ask Rovo</strong> in the top-right navigation bar of Jira or Confluence.</li>
+          <li>Mention or select <strong>App Decision Auditor</strong> (<em>App Decision Report Advisor</em>).</li>
+          <li>Ask a contextual governance prompt citing your Jira project key and Confluence space ID, such as:<br />
+            <code>Run a release readiness audit for Jira project ADP and Confluence space 3833879 and explain why release is blocked.</code>
+          </li>
+          <li>The agent executes <code>run-decision-audit-action</code> and <code>check-claim-contradictions-action</code> first, respects any <code>BLOCKED_BY_EVIDENCE</code> deterministic overrule without hallucinating readiness, and responds from three viewpoints: <strong>System Architect</strong>, <strong>Risk &amp; Safety Officer</strong>, and <strong>Product / Business Advisor</strong>.</li>
+          <li>To log a remediation ticket from Rovo Chat, review the proposed ticket summary and explicitly confirm creation so the agent can pass <code>humanApproved: true</code> to <code>create-remediation-ticket-action</code>.</li>
+        </ol>
+      </article>
+
+      <!-- Section 4: Atlassian MCP Setup -->
+      <article class="prose-card" id="mcp-setup">
+        <h2>4. Shift-Left IDE Setup via Atlassian MCP (<code>rovo:mcp</code> + <code>skill.md</code>)</h2>
+
+        <div class="callout callout-danger">
+          <p>
+            <strong>Important Site Admin Reminder for MCP Testing:</strong> By default in Atlassian Cloud, external MCP tool exposure requires administrator opt-in. Before connecting an external IDE client, open <strong>Atlassian Administration</strong> (<code>https://admin.atlassian.com</code>) &rarr; <strong>Apps</strong> &rarr; <strong>Sites</strong> &rarr; <strong>Connected apps</strong> &rarr; <strong>App Decision Report</strong>, and toggle MCP tool access <strong>ON</strong>.
+          </p>
+        </div>
+
+        <h3>Exposed Atlassian MCP Tools (Server Key: <code>app-decision-report-mcp-server</code>)</h3>
+
+        <div class="code-panel">
+          <div class="code-panel-header">
+            <span>MCP Tool Schemas — run_decision_audit, check_claim_contradictions, create_remediation_ticket</span>
+            <button type="button" class="copy-btn" data-copy-target="mcp-schemas-code">Copy JSON</button>
+          </div>
+          <pre id="mcp-schemas-code">{
+  "server": "app-decision-report-mcp-server",
+  "tools": [
+    {
+      "actionKey": "run-decision-audit-action",
+      "description": "Executes a deterministic weighted governance audit across a Jira project and Confluence space.",
+      "inputs": {
+        "projectKey": "ADP",
+        "spaceId": "3833879",
+        "frameworkId": "software-release-readiness",
+        "confluencePageId": "3867244"
+      }
+    },
+    {
+      "actionKey": "check-claim-contradictions-action",
+      "description": "Detects contradictions between Confluence documentary claims and live Jira issues.",
+      "inputs": {
+        "projectKey": "ADP",
+        "spaceId": "3833879"
+      }
+    },
+    {
+      "actionKey": "create-remediation-ticket-action",
+      "description": "Creates a Human-in-the-Loop Jira remediation issue with ADF evidence citations.",
+      "inputs": {
+        "projectKey": "ADP",
+        "summary": "[ADR Governance] Reconcile contradiction: Release Readiness Claim Contradicts Open Jira Blockers",
+        "auditId": "ADR-ADP-3833879-1795786383350",
+        "gapDetails": "Confluence page #3867244 claims production readiness while ADP-1 remains open.",
+        "humanApproved": true
+      }
+    }
+  ]
+}</pre>
+        </div>
+
+        <h3>Copyable Companion <code>skill.md</code> for VS Code, Cursor, Claude Code &amp; Antigravity</h3>
+        <p>
+          Save the specification below as <code>skill.md</code> in your repository or IDE agent skills folder so coding agents automatically follow the Human-in-the-Loop and Zero-Camouflage rules when calling the Atlassian MCP server:
+        </p>
+
+        <div class="code-panel">
+          <div class="code-panel-header">
+            <span>skill.md — Open-Source Shift-Left Governance Skill</span>
+            <button type="button" class="copy-btn" data-copy-target="skill-md-code">Copy skill.md</button>
+          </div>
+          <pre id="skill-md-code"># App Decision Report — Shift-Left Governance Skill (rovo:mcp)
+
+Use the `app-decision-report-mcp-server` Atlassian MCP tools whenever verifying release readiness, checking Responsible AI compliance, or reconciling Confluence specs with Jira backlogs from the IDE.
+
+## Rules of Engagement (Zero-Camouflage Charter V2.0)
+1. Always invoke `check-claim-contradictions-action` and `run-decision-audit-action` with real `projectKey` and numeric Confluence v2 `spaceId`.
+2. Never override a `BLOCKED_BY_EVIDENCE` or `INSUFFICIENT_DATA` deterministic verdict.
+3. Mandatory Human-in-the-Loop Gate: NEVER invoke `create-remediation-ticket-action` with `humanApproved: true` until the human developer has reviewed and approved the proposed Jira summary and evidence citations.</pre>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>App Decision Report — MDG Labs</h4>
+          <p style="font-size:0.9rem;max-width:460px;">
+            AI-Powered App &amp; AI Inspection, Advisory &amp; Governance for Jira and Confluence. Built natively on Atlassian Forge.
+          </p>
+        </div>
+        <div>
+          <h4>Documentation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Architecture Overview</a></li>
+            <li><a href="guide.html">Judge Quickstart &amp; User Guide</a></li>
+            <li><a href="guide.html#mcp-setup">Atlassian MCP &amp; skill.md Setup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust, Legal &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy (Runs on Atlassian)</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="support.html">Customer Support &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MDG Labs (app-decision.cmedia.my.id). All rights reserved.</span>
+        <span>100% Native Atlassian Forge &bull; Zero External Data Egress</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

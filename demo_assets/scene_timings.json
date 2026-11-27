@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "totalDurationMs": 217666,
+  "totalDurationFormatted": "3m 37.7s",
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "sceneId": "scene_1_context",
+      "title": "Scene 1: Scatter-Context Reality in Jira & Confluence",
+      "startMs": 0,
+      "endMs": 29496,
+      "durationMs": 29496,
+      "spokenDurationMs": 28296
+    },
+    {
+      "sceneNumber": 2,
+      "sceneId": "scene_2_verdict_scorecard",
+      "title": "Scene 2: Deterministic Governance Audit & Overrule Interlock",
+      "startMs": 29496,
+      "endMs": 85444,
+      "durationMs": 55948,
+      "spokenDurationMs": 54048
+    },
+    {
+      "sceneNumber": 3,
+      "sceneId": "scene_3_contradictions_advisory_remediation",
+      "title": "Scene 3: Contradictions, Multi-Persona Advisory & Human-in-the-Loop Remediation",
+      "startMs": 85444,
+      "endMs": 132666,
+      "durationMs": 47222,
+      "spokenDurationMs": 45672
+    },
+    {
+      "sceneNumber": 4,
+      "sceneId": "scene_4_builder_history_rovo",
+      "title": "Scene 4: Custom Rubric Builder, Longitudinal History & Rovo Agent",
+      "startMs": 132666,
+      "endMs": 177666,
+      "durationMs": 45000,
+      "spokenDurationMs": 41784
+    },
+    {
+      "sceneNumber": 5,
+      "sceneId": "scene_5_shift_left_mcp",
+      "title": "Scene 5: Shift-Left IDE Governance via Atlassian MCP & skill.md",
+      "startMs": 177666,
+      "endMs": 217666,
+      "durationMs": 40000,
+      "spokenDurationMs": 36816
+    }
+  ]
+}

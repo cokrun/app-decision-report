@@ -1,0 +1,389 @@
+<!-- site/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Decision Report — Evidence-Backed App &amp; AI Governance for Jira and Confluence</title>
+  <meta name="description" content="Zero-questionnaire, evidence-backed release and AI governance built 100% natively on Atlassian Forge. Detects Jira vs. Confluence contradictions, enforces deterministic overrule gates, and automates remediation via Rovo and Atlassian MCP." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-cobalt"></div>
+    <div class="ambient-orb orb-rovo"></div>
+    <div class="ambient-orb orb-emerald"></div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">ADR</span>
+        <span>App Decision Report</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="active" href="index.html">Overview</a></li>
+        <li><a href="guide.html">User &amp; MCP Guide</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-glass-shell">
+          <div class="hero-eyebrow">
+            <span class="lozenge lozenge-blue">Runs on Atlassian Forge</span>
+            <span class="lozenge lozenge-success">$0 Paid LLM Cost</span>
+            <span class="lozenge lozenge-purple">Atlassian Rovo + MCP Ready</span>
+            <span class="lozenge lozenge-warning">Zero-Camouflage Governance V2.0</span>
+          </div>
+          <h1>
+            <span class="text-gradient">App Decision Report</span> — Evidence-Backed App &amp; AI Governance for Jira and Confluence
+          </h1>
+          <p class="hero-lead">
+            Replace tedious self-reported compliance checklists with live cross-silo verification. App Decision Report inspects real Jira REST API v3 issues and Confluence REST API v2 pages simultaneously, catches claim-vs-reality contradictions, enforces deterministic release gates, and closes remediation loops via Atlassian Rovo and IDE MCP tools.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="guide.html">Quickstart &amp; Atlassian MCP Setup</a>
+            <a class="btn btn-secondary" href="#simulator">Try Live Overrule Simulator</a>
+            <a class="btn btn-secondary" href="privacy.html">Zero-Egress Privacy Architecture</a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>Zero External Data Egress</strong>
+              <span>100% native Atlassian Forge execution with zero outbound remotes.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Strict User Permissions</strong>
+              <span>Every Jira &amp; Confluence query runs via <code>api.asUser()</code>.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Deterministic Overrule</strong>
+              <span>Open hard blockers lock verdict to <code>BLOCKED_BY_EVIDENCE</code>.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Shift-Left IDE Bridge</strong>
+              <span>3 native <code>rovo:mcp</code> tools + open-source <code>skill.md</code>.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Pillar Architecture Section -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <span class="lozenge lozenge-blue">5-Pillar Architecture</span>
+          <h2>Closed-Loop Governance From Specification to Pull Request</h2>
+          <p>
+            Release failures happen when Confluence pages claim readiness while critical defects remain open in Jira. App Decision Report connects every layer of engineering governance into one auditable loop.
+          </p>
+        </div>
+
+        <div class="formula-box">
+          <div>
+            <div style="font-size:0.85rem;color:#9FADBC;text-transform:uppercase;font-weight:700;letter-spacing:0.04em;">
+              Deterministic Weighted Governance Formula
+            </div>
+            <div style="font-size:0.95rem;color:#DEE4EA;margin-top:0.25rem;">
+              Every criterion weight sums to exactly 100%, backed strictly by cited Jira &amp; Confluence artifacts — or marked <code>INSUFFICIENT_DATA</code>.
+            </div>
+          </div>
+          <div class="formula-math">
+            S_total = &Sigma;(w_i &times; E_i), &nbsp; &Sigma;w_i = 100%, &nbsp; E_i &isin; [0, 1]
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="card">
+            <div><span class="lozenge lozenge-blue">Pillar 1</span></div>
+            <h3>Deep Cross-Silo Inspection &amp; Contradiction Engine</h3>
+            <p>
+              Harvests live Jira REST API v3 issues (<code>/rest/api/3/search/jql</code>) and Confluence REST API v2 storage-format pages (<code>/wiki/api/v2/spaces/{id}/pages</code>), stripping XHTML/macro tags to expose direct conflicts:
+            </p>
+            <ul>
+              <li><em>"Ready for release / zero blockers"</em> vs. open Blocker/Highest tickets.</li>
+              <li><em>"Security verified / privacy compliant"</em> vs. open security/privacy issues.</li>
+              <li><em>"AI guardrails active"</em> vs. missing fallback runbooks or safety gaps.</li>
+              <li><em>"Testing complete / QA signed off"</em> vs. open bug ratio &gt; 20%.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div><span class="lozenge lozenge-purple">Pillar 2</span></div>
+            <h3>Modular Weighted Scoring &amp; Multi-Persona Advisory</h3>
+            <p>
+              Ships with 3 preset frameworks (<strong>Software &amp; Release Readiness</strong>, <strong>Responsible AI &amp; Risk Governance</strong>, <strong>Product &amp; Business Viability</strong>) plus a <strong>Custom Framework Builder</strong> enforcing &Sigma;w_i = 100%.
+            </p>
+            <ul>
+              <li><strong>System Architect:</strong> Architecture specs, bug hygiene &amp; rollback safety.</li>
+              <li><strong>Risk &amp; Safety Officer:</strong> Security/privacy blockers &amp; AI guardrails.</li>
+              <li><strong>Product / Business Advisor:</strong> PRD scope alignment &amp; launch posture.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div><span class="lozenge lozenge-danger">Pillar 3</span></div>
+            <h3>Accountable Governance &amp; Deterministic Overrule</h3>
+            <p>
+              Enforces the <strong>Zero-Camouflage Charter V2.0</strong>: zero mock fallbacks, zero pseudo-random confidence scores, and an unbypassable post-calculation sanity interlock.
+            </p>
+            <ul>
+              <li>Forces <code>BLOCKED_BY_EVIDENCE</code> if &ge; 1 hard blocker or HIGH contradiction exists.</li>
+              <li>Flags missing mandatory artifacts as <code>INSUFFICIENT_DATA</code>.</li>
+              <li>Tracks longitudinal <strong>Baseline vs. Current</strong> score history in <code>@forge/kvs</code>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div><span class="lozenge lozenge-success">Pillar 4</span></div>
+            <h3>Human-in-the-Loop Remediation Loop</h3>
+            <p>
+              Dynamically queries creatable Jira issue types (<code>/rest/api/3/issue/createmeta</code>) and creates rich Atlassian Document Format (ADF) remediation issues only after explicit human approval (<code>humanApproved: true</code>).
+            </p>
+            <ul>
+              <li>Embeds Audit Verdict ID, Confluence claim excerpts &amp; Jira keys.</li>
+              <li>Tags tasks with <code>adr-remediation</code> and isolates them from product defect counts to prevent self-referential blocker loops.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div><span class="lozenge lozenge-warning">Pillar 5</span></div>
+            <h3>Shift-Left Developer Bridge via Atlassian MCP</h3>
+            <p>
+              Exposes three native Forge <code>rovo:mcp</code> tools paired with an open-source <code>skill.md</code> specification so engineers verify readiness inside VS Code, Cursor, Claude Code, or Antigravity:
+            </p>
+            <ul>
+              <li><code>run_decision_audit</code> — Full 5-pillar score &amp; overrule check.</li>
+              <li><code>check_claim_contradictions</code> — Pre-PR doc-vs-backlog conflict scan.</li>
+              <li><code>create_remediation_ticket</code> — HITL-gated Jira follow-up creation.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div><span class="lozenge lozenge-blue">Multi-Surface</span></div>
+            <h3>Seamless Across Jira, Confluence &amp; Ask Rovo</h3>
+            <p>
+              Available wherever engineering and governance leaders review decisions across Atlassian Cloud:
+            </p>
+            <ul>
+              <li><strong>Jira Global Workspace</strong> (<code>Apps &rarr; App Decision Report</code>)</li>
+              <li><strong>Jira Project Sidebar</strong> (auto-detects active project context)</li>
+              <li><strong>Confluence Space Sidebar</strong> (auto-detects active documentation space)</li>
+              <li><strong>Ask Rovo Chat</strong> (conversational <code>App Decision Auditor</code> agent)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Rubric & Deterministic Overrule Simulator -->
+    <section class="section section-alt" id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <span class="lozenge lozenge-warning">Interactive Rubric Preview</span>
+          <h2>Live Deterministic Score &amp; Overrule Interlock Simulator</h2>
+          <p>
+            Explore how App Decision Report calculates weighted evidence ratios and enforces hard safety interlocks. <em>Note: This widget is an interactive educational rubric preview on our documentation site; inside Jira and Confluence, all inputs come strictly from live REST APIs.</em>
+          </p>
+        </div>
+
+        <div class="sim-wrapper" id="adr-simulator">
+          <div class="sim-presets">
+            <button type="button" class="btn btn-secondary btn-sm" data-sim-preset="overrule">
+              Load Scenario: 92% Score + Open Security Blocker (Overruled)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sim-preset="ready">
+              Load Scenario: Clean Verified Release (READY)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sim-preset="insufficient">
+              Load Scenario: Missing Mandatory Privacy Spec (INSUFFICIENT_DATA)
+            </button>
+          </div>
+
+          <div class="sim-grid">
+            <div>
+              <div class="sim-control-row">
+                <div class="sim-control-top">
+                  <span>Pillar 1: Defect &amp; Blocker Hygiene (w_1 = 30%)</span>
+                  <code id="sim-p1-val">0.95 (28.5 / 30 pts)</code>
+                </div>
+                <input type="range" id="sim-p1" min="0" max="100" value="95" />
+              </div>
+
+              <div class="sim-control-row">
+                <div class="sim-control-top">
+                  <span>Pillar 2: Architecture &amp; Test Evidence (w_2 = 25%)</span>
+                  <code id="sim-p2-val">0.92 (23.0 / 25 pts)</code>
+                </div>
+                <input type="range" id="sim-p2" min="0" max="100" value="92" />
+              </div>
+
+              <div class="sim-control-row">
+                <div class="sim-control-top">
+                  <span>Pillar 3: Security &amp; Privacy Posture (w_3 = 25%, Mandatory)</span>
+                  <code id="sim-p3-val">0.90 (22.5 / 25 pts)</code>
+                </div>
+                <input type="range" id="sim-p3" min="0" max="100" value="90" />
+              </div>
+
+              <div class="sim-control-row">
+                <div class="sim-control-top">
+                  <span>Pillar 4: Release &amp; Rollback Runbook (w_4 = 20%)</span>
+                  <code id="sim-p4-val">0.90 (18.0 / 20 pts)</code>
+                </div>
+                <input type="range" id="sim-p4" min="0" max="100" value="90" />
+              </div>
+
+              <div class="sim-toggles">
+                <label class="toggle-label">
+                  <input type="checkbox" id="sim-toggle-blocker" checked />
+                  <span><strong>Simulate Open Hard Blocker in Jira:</strong> Unresolved issue <code>ADP-1 [blocker, security]</code> remains open on board.</span>
+                </label>
+                <label class="toggle-label">
+                  <input type="checkbox" id="sim-toggle-contradiction" />
+                  <span><strong>Simulate HIGH Claim Contradiction:</strong> Confluence claims <em>"Production Ready — Zero Blockers"</em> against open Jira defects.</span>
+                </label>
+                <label class="toggle-label">
+                  <input type="checkbox" id="sim-toggle-insufficient" />
+                  <span><strong>Simulate Missing Mandatory Evidence:</strong> Zero Security/Privacy pages or tickets found (<code>E_3 = null</code>).</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="sim-verdict-panel status-blocked" id="sim-verdict-panel">
+                <div style="font-size:0.82rem;font-weight:700;text-transform:uppercase;color:var(--ads-ink-subtle);margin-bottom:0.35rem;">
+                  Computed Governance Verdict
+                </div>
+                <span class="lozenge lozenge-danger" id="sim-verdict-badge">BLOCKED_BY_EVIDENCE</span>
+                <div class="sim-score-number" id="sim-score-display">92.00%</div>
+                <div style="font-size:0.86rem;color:var(--ads-ink-subtle);">
+                  <code id="sim-formula-breakdown">S_total = 28.5 + 23.0 + 22.5 + 18.0 = 92.00% (Evaluated Weight: 100%)</code>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="sim-progress-fill" style="width:92%;"></div>
+                </div>
+                <p style="font-size:0.88rem;color:var(--ads-ink-subtle);">
+                  READY Threshold: <strong>&ge; 80.00%</strong> with <strong>0</strong> active hard blockers, <strong>0</strong> HIGH contradictions, and <strong>100%</strong> mandatory gate coverage.
+                </p>
+                <div class="overrule-callout" id="sim-overrule-box">
+                  <p id="sim-overrule-text"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise Comparison Table -->
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <span class="lozenge lozenge-success">Why Teams Switch</span>
+          <h2>Evidence-Backed Governance vs. Manual Checklists</h2>
+          <p>
+            Traditional compliance plugins rely on manual self-reporting forms that quickly drift out of sync with live engineering backlogs.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>App Decision Report (MDG Labs)</th>
+                <th>Manual Questionnaire Plugins</th>
+                <th>External AI SaaS Scanners</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Evidence Source</strong></td>
+                <td>Live Jira v3 issues + Confluence v2 pages</td>
+                <td>Subjective manual form checkboxes</td>
+                <td>Mirrored external database snapshots</td>
+              </tr>
+              <tr>
+                <td><strong>Claim-vs-Reality Contradictions</strong></td>
+                <td><span class="lozenge lozenge-success">Automated 4-Rule Engine</span></td>
+                <td>None (trusts self-reported text)</td>
+                <td>Opaque LLM summary prone to hallucination</td>
+              </tr>
+              <tr>
+                <td><strong>Hard-Blocker Sanity Interlock</strong></td>
+                <td><span class="lozenge lozenge-success">Deterministic Overrule</span></td>
+                <td>Manual reviewer enforcement only</td>
+                <td>None (LLM can approve despite blockers)</td>
+              </tr>
+              <tr>
+                <td><strong>Data Residency &amp; Egress</strong></td>
+                <td><strong>Runs on Atlassian</strong> (0 external remotes)</td>
+                <td>Varies by vendor</td>
+                <td>Customer data exported to external cloud</td>
+              </tr>
+              <tr>
+                <td><strong>Paid External LLM API Cost</strong></td>
+                <td><strong>$0</strong> (Deterministic + Native Rovo)</td>
+                <td>N/A</td>
+                <td>Recurring per-token API surcharges</td>
+              </tr>
+              <tr>
+                <td><strong>IDE Shift-Left Integration</strong></td>
+                <td>Native <code>rovo:mcp</code> + open-source <code>skill.md</code></td>
+                <td>None</td>
+                <td>Proprietary CLI / API keys required</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>App Decision Report — MDG Labs</h4>
+          <p style="font-size:0.9rem;max-width:460px;">
+            AI-Powered App &amp; AI Inspection, Advisory &amp; Governance for Jira and Confluence. Built natively on Atlassian Forge under the Zero-Camouflage Charter V2.0.
+          </p>
+        </div>
+        <div>
+          <h4>Documentation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Architecture Overview</a></li>
+            <li><a href="guide.html">Judge Quickstart &amp; User Guide</a></li>
+            <li><a href="guide.html#mcp-setup">Atlassian MCP &amp; skill.md Setup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust, Legal &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy (Runs on Atlassian)</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="support.html">Customer Support &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MDG Labs (app-decision.cmedia.my.id). All rights reserved.</span>
+        <span>100% Native Atlassian Forge &bull; Zero External Data Egress</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
