@@ -1,0 +1,166 @@
+# manifest.yml
+modules:
+  jira:globalPage:
+    - key: app-decision-report-global
+      resource: main-ui
+      resolver:
+        function: resolver-fn
+      render: native
+      title: App Decision Report
+
+  jira:projectPage:
+    - key: app-decision-report-jira-page
+      resource: main-ui
+      resolver:
+        function: resolver-fn
+      render: native
+      title: App Decision Report
+
+  confluence:spacePage:
+    - key: app-decision-report-confluence-page
+      resource: main-ui
+      resolver:
+        function: resolver-fn
+      render: native
+      route: app-decision-report
+      title: App Decision Report
+
+  rovo:agent:
+    - key: app-decision-auditor-agent
+      name: App Decision Auditor
+      description: Multi-persona governance advisor (System Architect, Risk & Safety Officer, Product/Business Advisor) backed by deterministic Jira and Confluence evidence.
+      prompt: >
+        You are the App Decision Auditor for Jira and Confluence, operating strictly under the
+        Zero-Camouflage Charter V2.0. Before giving any readiness recommendation, you MUST invoke
+        the deterministic actions run-decision-audit-action and check-claim-contradictions-action
+        using the target Jira projectKey and Confluence spaceId. Never invent evidence, never
+        fabricate scores, and NEVER override a deterministic BLOCKED_BY_EVIDENCE, INSUFFICIENT_DATA,
+        or FAIL_LOUD verdict into READY. Structure every advisory response across three explicit
+        personas citing real Jira issue keys and Confluence page titles:
+        (1) System Architect — architecture completeness, open defect hygiene, and rollback safety;
+        (2) Risk & Safety Officer — security/privacy blockers, AI guardrails, and claim contradictions;
+        (3) Product/Business Advisor — requirement alignment, stakeholder readiness, and launch risk.
+        Never invoke create-remediation-ticket-action unless the human user has explicitly approved
+        creating the ticket, and pass humanApproved: true only after receiving that approval.
+      conversationStarters:
+        - Run a release readiness audit for our Jira project and Confluence space
+        - Check if Confluence readiness claims contradict open Jira blockers
+        - Review Responsible AI governance posture with multi-persona advice
+      actions:
+        - run-decision-audit-action
+        - check-claim-contradictions-action
+        - create-remediation-ticket-action
+
+  action:
+    - key: run-decision-audit-action
+      name: Run Decision Audit
+      function: audit-fn
+      actionVerb: GET
+      description: Executes a deterministic weighted governance audit across a Jira project and Confluence space.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Target Jira project key (for example, ENG or SEC).
+        spaceId:
+          title: Confluence Space ID
+          type: string
+          description: Target Confluence v2 space ID containing specification and governance pages.
+        frameworkId:
+          title: Governance Framework ID
+          type: string
+          description: Preset or custom rubric ID (defaults to software-release-readiness).
+        confluencePageId:
+          title: Optional Confluence Page ID
+          type: string
+          description: Optional specific Confluence page ID to prioritize during inspection.
+
+    - key: check-claim-contradictions-action
+      name: Check Claim Contradictions
+      function: contradictions-fn
+      actionVerb: GET
+      description: Detects contradictions between Confluence documentary claims and live Jira issues.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Target Jira project key to inspect for unresolved blockers and bugs.
+        spaceId:
+          title: Confluence Space ID
+          type: string
+          description: Target Confluence v2 space ID whose pages are inspected for readiness claims.
+        confluencePageId:
+          title: Optional Confluence Page ID
+          type: string
+          description: Optional single Confluence page ID to inspect in addition to or within the space.
+
+    - key: create-remediation-ticket-action
+      name: Create Remediation Ticket
+      function: remediation-fn
+      actionVerb: CREATE
+      description: Creates a Human-in-the-Loop Jira remediation issue with ADF evidence citations.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Destination Jira project key where the remediation issue will be created.
+        summary:
+          title: Issue Summary
+          type: string
+          description: Concise remediation summary citing the governance gap or contradiction.
+        auditId:
+          title: Audit Verdict ID
+          type: string
+          description: Deterministic audit identifier linking back to the inspection report.
+        gapDetails:
+          title: Governance Gap Details
+          type: string
+          description: Detailed explanation and evidence references to embed in the Jira ADF description.
+        issueTypeId:
+          title: Optional Jira Issue Type ID
+          type: string
+          description: Optional creatable Jira issue type ID (defaults dynamically to Task if available).
+        humanApproved:
+          title: Human Approval Confirmed
+          type: boolean
+          description: Must be true after explicit human confirmation before creating the Jira issue.
+
+  rovo:mcp:
+    - key: app-decision-report-mcp-server
+      name: App Decision Report MCP
+      tools:
+        - run-decision-audit-action
+        - check-claim-contradictions-action
+        - create-remediation-ticket-action
+
+  function:
+    - key: resolver-fn
+      handler: index.uiResolverHandler
+    - key: audit-fn
+      handler: index.runDecisionAuditHandler
+    - key: contradictions-fn
+      handler: index.checkClaimContradictionsHandler
+    - key: remediation-fn
+      handler: index.createRemediationTicketHandler
+
+resources:
+  - key: main-ui
+    path: src/frontend/index.tsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:space:confluence
+    - read:page:confluence
+    - storage:app
+
+app:
+  id: ari:cloud:ecosystem::app/fd0a5068-656c-4c96-bc32-adc588c51533
+  runtime:
+    name: nodejs22.x
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false

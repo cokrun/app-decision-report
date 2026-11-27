@@ -1,0 +1,16 @@
+# .gitignore
+node_modules/
+dist/
+.venv/
+.env
+.env.*
+chrome_remote_profile/
+github/
+demo_assets - Copy/
+demo_assets/.tmp_chunks/
+demo_assets/*.mp4
+demo_assets/*.mp3
+demo_assets/*.wav
+*.log
+.DS_Store
+Thumbs.db
